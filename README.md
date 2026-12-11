@@ -1,46 +1,148 @@
-# AI Concept Explainer
+# Conceptly – AI Concept Explainer
 
-A React and TypeScript learning app that uses Gemini for explanations and Supabase for saved concepts.
+**Conceptly** is an AI-powered educational web application designed to make learning easier, faster, and more effective. It helps students understand complex technical and academic concepts through simple explanations generated using Artificial Intelligence.
 
-## Environment variables
+Users can enter any topic, select their preferred learning level, and receive explanations tailored to their understanding.
 
-Copy `.env.example` to `.env.local` and set:
+## Live Demo
 
-```text
-GEMINI_API_KEY=your_gemini_api_key
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+[Visit Conceptly – AI Concept Explainer](https://ai-concept-explainer-pi.vercel.app/)
+
+## Problem Statement
+
+Students often struggle to understand complex concepts because traditional learning materials can be difficult to follow. Finding explanations that match an individual's knowledge level is also challenging.
+
+Conceptly addresses this problem by providing personalized, easy-to-understand explanations using AI.
+
+## Proposed Solution
+
+Conceptly uses Google's Gemini AI to simplify complex topics and provide structured explanations based on the user's selected difficulty level.
+
+The application aims to make learning more interactive, accessible, and student-friendly.
+
+## Key Features
+
+- **AI-Powered Explanations:** Generates explanations for different academic and technical topics.
+- **Multiple Learning Levels:** Supports Beginner, Intermediate, and Advanced levels.
+- **Simple Language:** Breaks down difficult concepts into understandable explanations.
+- **Real-World Analogies:** Uses relatable examples to improve understanding.
+- **Step-by-Step Learning:** Organizes explanations into structured learning sections.
+- **Key Takeaways:** Highlights important points for quick revision.
+- **Interactive Quizzes:** Provides multiple-choice questions to test understanding.
+- **Copy Explanation:** Allows users to copy generated explanations.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Application framework |
+| TypeScript | Type-safe development |
+| Tailwind CSS | User interface styling |
+| Google Gemini AI | AI-powered concept explanations |
+| Zod | Data validation |
+| Supabase | Backend and database services |
+| Google AI Studio | AI-assisted application development |
+
+## How It Works
+
+1. Open the Conceptly application.
+2. Enter a topic you want to understand.
+3. Select your preferred difficulty level.
+4. Submit the topic.
+5. Gemini AI generates a structured explanation.
+6. Read the explanation, understand examples, and review key takeaways.
+7. Attempt the quiz to test your knowledge.
+
+## Getting Started
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- Node.js installed
+- npm installed
+- Google Gemini API key
+
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/prashanthr172007-sudo/AI-CONCEPTS-EXPLAINER.git
 ```
 
-For Vercel, set `GEMINI_API_KEY` as a server-side environment variable and set both `VITE_SUPABASE_*` variables for the web build.
-Keep the Gemini key server-side; do not rename it to a `VITE_` variable. This project’s Gemini API requires an authorization key bound to a service account with Gemini API access. A standard API key can return `403 PERMISSION_DENIED`.
+**2. Navigate to the project folder**
 
-Local Vite development serves the `/api/explain` and `/api/followup` routes using the same server-side Gemini integration as Vercel.
+```bash
+cd AI-CONCEPTS-EXPLAINER
+```
 
-## Supabase setup
+**3. Install dependencies**
 
-Run [supabase/schema.sql](supabase/schema.sql) in the Supabase SQL editor. The schema enables user-scoped RLS for saved concepts and search history. Users can continue without OTP through an anonymous Supabase guest session; the entered email or phone is not verified, linked, or stored. Guest history cannot be recovered after signing out or clearing browser data. Verified email/phone sign-in remains available when providers are configured.
-
-Email sign-in uses Supabase Auth. The app accepts an email OTP; if the project's email template sends a magic link instead, following that one-time link also signs the user in. To send a numeric email OTP, configure custom SMTP and update the Magic Link or OTP email template to include `{{ .Token }}`. Add the production URL and local development URL to Supabase Auth's allowed redirect URLs.
-
-Phone OTP is supported for Indian mobile numbers: enter the 10-digit number and the app adds `+91`. Supabase Phone sign-in and an SMS provider must be enabled and configured; this project currently has Phone sign-in disabled.
-
-The project's built-in email sender is currently limited to 2 emails per hour. Custom SMTP is required to raise that limit, and the sender's own quota still applies. Respect Supabase and SMS-provider rate limits; do not bypass them.
-
-Anonymous guest sessions are still subject to Supabase's rate limits. Enable CAPTCHA in Supabase Auth if needed to protect public guest sign-in from abuse.
-
-Searches are stored with the signed-in user's ID, query, learning level, and timestamp. Row Level Security restricts each account to its own history. Users can review or clear their history in the app.
-
-## Local development
-
-```powershell
+```bash
 npm install
+```
+
+**4. Configure environment variables**
+
+Create a `.env.local` file in the root directory and add the API credentials required by the application.
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Add any required Supabase credentials according to your project configuration.
+
+**5. Run the development server**
+
+```bash
 npm run dev
 ```
 
-## Production build
+Open your browser and visit:
 
-```powershell
-npm run build
-npm run lint
+```text
+http://localhost:3000
 ```
+
+## Project Objectives
+
+- Make complex subjects easier to understand.
+- Provide personalized AI-generated learning experiences.
+- Improve students' independent learning abilities.
+- Make concept revision more effective.
+- Encourage interactive and self-paced learning.
+
+## Learning Outcomes
+
+Through this project, we gained practical experience in:
+
+- AI-powered application development.
+- Integrating Google's Gemini AI.
+- Frontend development using modern web technologies.
+- Working with APIs and backend services.
+- Designing user-friendly interfaces.
+- Collaborative development and project management.
+- Using Google AI Studio for AI-assisted development.
+
+## Future Enhancements
+
+- Support for uploading PDF and document files.
+- Voice-based explanations.
+- Multilingual learning support.
+- Personalized learning recommendations.
+- Progress tracking and learning analytics.
+- More advanced quiz and assessment features.
+
+## Project Links
+
+- **Live Application:** https://ai-concept-explainer-pi.vercel.app/
+- **GitHub Repository:** https://github.com/prashanthr172007-sudo/AI-CONCEPTS-EXPLAINER.git
+
+## Conclusion
+
+Conceptly demonstrates how Artificial Intelligence can transform traditional learning into a more personalized and interactive experience. By simplifying complex concepts and providing structured explanations, the application aims to make learning accessible and effective for students.
+
+---
+
+**Developed as an academic project by the Conceptly Team.**
